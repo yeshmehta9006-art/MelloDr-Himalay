@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MelloDr | Smart Health Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: #f0f4f8;
+            background-image: radial-gradient(#d1d5db 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .chat-container { 
+            height: calc(100vh - 190px); 
+        }
+
+        .message-bubble {
+            max-width: 85%;
+            animation: messageSlide 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .mello-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+        }
+
+        .mello-shadow {
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.2);
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #0ea5e9;
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .logo-container:hover .logo-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- Premium Header -->
+    <header class="glass-header px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center gap-3 logo-container transition-all cursor-pointer">
+            <div class="logo-icon w-11 h-11 mello-gradient rounded-xl flex items-center justify-center text-white shadow-lg transition-transform duration-300">
+                <!-- Custom SVG Logo -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" fill="currentColor"/>
+                    <path d="M12 7V13M9 10H15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-2xl text-slate-800 tracking-tight">Mello<span class="text-blue-600">Dr</span></h1>
+                <div class="flex items-center gap-1">
+                    <span class="flex h-2 w-2 rounded-full bg-green-500"></span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Active Health AI</span>
+                </div>
+            </div>
+        </div>
+        <div class="flex gap-3">
+            <button class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-colors">
+                <i class="fas fa-search"></i>
+            </button>
+            <button class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-white hover:bg-slate-700 transition-colors">
+                <i class="fas fa-user text-xs"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Chat Area -->
+    <main id="chat-box" class="flex-1 overflow-y-auto px-4 py-6 space-y-6 chat-container">
+        <!-- AI Start Message -->
+        <div class="flex justify-start">
+            <div class="message-bubble bg-white p-5 rounded-3xl rounded-tl-none shadow-sm border border-slate-100">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-[10px] font-black text-blue-600 uppercase tracking-tighter bg-blue-50 px-2 py-0.5 rounded">Official MelloDr AI</span>
+                </div>
+                <p class="text-[15px] text-slate-700 leading-relaxed">
+                    Namaste! Main hoon **MelloDr**, aapka personal health companion. <br><br>
+                    Main aapko saste aur asar-daar gharelu nuskhe (home remedies), diet tips aur wellness advice de sakta hoon. <br><br>
+                    **Aapko kis cheez mein madad chahiye?**
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <button onclick="quickAsk('Weight loss diet plan in Hindi')" class="text-xs font-semibold px-4 py-2 rounded-full bg-slate-100 text-slate-600 hover:bg-blue-600 hover:text-white transition-all">Weight Loss Plan</button>
+                    <button onclick="quickAsk('Migraine home remedies')" class="text-xs font-semibold px-4 py-2 rounded-full bg-slate-100 text-slate-600 hover:bg-blue-600 hover:text-white transition-all">Migraine Solution</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Typing Animation -->
+    <div id="typing" class="px-8 py-3 hidden">
+        <div class="flex items-center gap-3">
+            <div class="flex gap-1">
+                <div class="typing-dot" style="animation-delay: 0s"></div>
+                <div class="typing-dot" style="animation-delay: 0.2s"></div>
+                <div class="typing-dot" style="animation-delay: 0.4s"></div>
+            </div>
+            <span class="text-[10px] font-bold text-blue-500 uppercase">MelloDr soch raha hai...</span>
+        </div>
+    </div>
+
+    <!-- Input Control -->
+    <footer class="p-4 bg-white border-t border-slate-100">
+        <div class="max-w-5xl mx-auto flex flex-col gap-2">
+            <div class="relative flex items-center">
+                <input 
+                    type="text" 
+                    id="user-input"
+                    placeholder="Apne symptoms batayein..." 
+                    class="w-full bg-slate-50 border-none rounded-2xl py-4 pl-6 pr-16 text-slate-700 focus:ring-2 focus:ring-blue-500 outline-none font-medium shadow-inner"
+                >
+                <button 
+                    id="send-btn"
+                    class="absolute right-2 w-11 h-11 mello-gradient text-white rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-lg mello-shadow"
+                >
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <p class="text-[9px] text-center text-slate-400 font-medium">
+                MelloDr can make mistakes. Check with a doctor for serious concerns.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- API CONFIGURATION ---
+        const apiKey = "AlzaSyASlvumet-o6KyTlc8L3lbG82YVE0jA8vw"; // <--- Gemini API Key Yahan Daalein
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const typingIndicator = document.getElementById('typing');
+
+        const systemPrompt = "You are 'MelloDr', a premium medical AI assistant. Provide helpful, empathetic, and evidence-based health advice in Hindi (Latin script). Use bullet points for remedies. Always clarify you are an AI and not a human doctor. Be concise and professional.";
+
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex ${isUser ? 'justify-end' : 'justify-start'} message-bubble`;
+            
+            const bubbleStyle = isUser 
+                ? `mello-gradient text-white rounded-tr-none mello-shadow` 
+                : `bg-white text-slate-700 rounded-tl-none border border-slate-100 shadow-sm`;
+
+            messageDiv.innerHTML = `
+                <div class="${bubbleStyle} p-4 rounded-3xl">
+                    <p class="text-[14px] leading-relaxed">${text.replace(/\n/g, '<br>')}</p>
+                </div>
+            `;
+            
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: 'smooth' });
+        }
+
+        async function fetchAIResponse(prompt) {
+            if (!apiKey) {
+                setTimeout(() => addMessage("⚠️ System: MelloDr ko activate karne ke liye please code mein Gemini API key add karein!"), 1000);
+                return;
+            }
+
+            typingIndicator.classList.remove('hidden');
+            chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: 'smooth' });
+
+            let retries = 0;
+            const callAPI = async () => {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+                if (!response.ok) throw new Error('Network issue');
+                return await response.json();
+            };
+
+            const attempt = async () => {
+                try {
+                    const data = await callAPI();
+                    typingIndicator.classList.add('hidden');
+                    const reply = data.candidates[0].content.parts[0].text;
+                    addMessage(reply);
+                } catch (e) {
+                    if (retries < 3) {
+                        retries++;
+                        setTimeout(attempt, 1000 * retries);
+                    } else {
+                        typingIndicator.classList.add('hidden');
+                        addMessage("Mafi chahta hoon, server busy hai. Kripya thodi der baad koshish karein.");
+                    }
+                }
+            };
+            attempt();
+        }
+
+        function sendMessage() {
+            const val = userInput.value.trim();
+            if (val) {
+                addMessage(val, true);
+                userInput.value = '';
+                fetchAIResponse(val);
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => e.key === 'Enter' && sendMessage());
+
+        function quickAsk(text) {
+            userInput.value = text;
+            sendMessage();
+        }
+    </script>
+</body>
+</html>
+
+
+
